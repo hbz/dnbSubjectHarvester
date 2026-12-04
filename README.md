@@ -191,7 +191,7 @@ echo "...: Lobid Harvesting" && date
 path/to/metafacture/flux.sh -f harvestRecordsWithoutSWFFromLobid_prod.flux -v CATALOGUE="..." 
 
 echo "...: SRU Harvesting" && date
-path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="..." -v SRU_LINK_PART_1="..." -v SRU_LINK_PART_2="..." -v SRU_QUERY_PATTERN="..." [-v SLEEP_TIME="..." -v AUTH="..."]
+path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="..." -v SRU_LINK_PART_1="..." -v SRU_LINK_PART_2="..." -v SRU_QUERY_PATTERN="..."   -v COMBINED_IDS="..." [-v SLEEP_TIME="..." -v AUTH="..."]
 
 echo "...: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="..." -v SYSTEM_ISIL="..." 
@@ -204,7 +204,7 @@ echo "BVB: Lobid Harvesting" && date
 path/to/metafacture/flux.sh -f harvestRecordsWithoutSWFFromLobid_prod.flux -v CATALOGUE="bvb" 
 
 echo "BVB: SRU Harvesting" && date
-path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="bvb" -v SRU_LINK_PART_1="http://bvbr.bib-bvb.de:5661/bvb01sru?version=1.1&recordSchema=marcxml&operation=searchRetrieve&query=marcxml.idn=" -v SRU_LINK_PART_2="&maximumRecords=100" -v SRU_QUERY_PATTERN=".*marcxml.idn=(.+)" 
+path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="bvb" -v SRU_LINK_PART_1="http://bvbr.bib-bvb.de:5661/bvb01sru?version=1.1&recordSchema=marcxml&operation=searchRetrieve&query=marcxml.idn=" -v SRU_LINK_PART_2="&maximumRecords=100" -v SRU_QUERY_PATTERN=".*marcxml.idn=(.+)"  -v COMBINED_IDS="18"
 
 echo "BVB: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="bvb" -v SYSTEM_ISIL="DE-604" 
@@ -217,7 +217,7 @@ echo "K10Plus: Lobid Harvesting" && date
 path/to/metafacture/flux.sh -f harvestRecordsWithoutSWFFromLobid_prod.flux -v CATALOGUE="k10Plus" 
 
 echo "K10Plus: SRU Harvesting" && date
-path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="k10Plus" -v SRU_LINK_PART_1="https://sru.k10plus.de/opac-de-627?version=1.1&operation=searchRetrieve&query=pica.ppn=" -v SRU_LINK_PART_2="&maximumRecords=100&recordSchema=marcxml" -v SRU_QUERY_PATTERN=".*pica.ppn=(.+)"
+path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="k10Plus" -v SRU_LINK_PART_1="https://sru.k10plus.de/opac-de-627?version=1.1&operation=searchRetrieve&query=pica.ppn=" -v SRU_LINK_PART_2="&maximumRecords=100&recordSchema=marcxml" -v SRU_QUERY_PATTERN=".*pica.ppn=(.+)"  -v COMBINED_IDS="50"
 
 echo "K10Plus: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="k10Plus" -v SYSTEM_ISIL="DE-627" 
@@ -236,7 +236,7 @@ echo "BSZ: Lobid Harvesting" && date
 path/to/metafacture/flux.sh -f harvestRecordsWithoutSWFFromLobid_prod.flux -v CATALOGUE="bsz" 
  
 echo "BSZ: SRU Harvesting" && date
-path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="bsz" -v SRU_LINK_PART_1="https://sru.k10plus.de/opac-de-627?version=1.1&operation=searchRetrieve&query=pica.swn=" -v SRU_LINK_PART_2="&maximumRecords=100&recordSchema=marcxml" -v SRU_QUERY_PATTERN=".*pica.swn=(.+)"
+path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="bsz" -v SRU_LINK_PART_1="https://sru.k10plus.de/opac-de-627?version=1.1&operation=searchRetrieve&query=pica.swn=" -v SRU_LINK_PART_2="&maximumRecords=100&recordSchema=marcxml" -v SRU_QUERY_PATTERN=".*pica.swn=(.+)"  -v COMBINED_IDS="50"
  
 echo "BSZ: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="bsz" -v SYSTEM_ISIL="DE-576" 
@@ -251,7 +251,7 @@ echo "GBV: Lobid Harvesting" && date
 path/to/metafacture/flux.sh -f harvestRecordsWithoutSWFFromLobid_prod.flux -v CATALOGUE="gbv" 
 
 echo "GBV: SRU Harvesting" && date
-path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="gbv" -v SRU_LINK_PART_1="https://sru.k10plus.de/opac-de-627?version=1.2&operation=searchRetrieve&query=pica.ppn=" -v SRU_LINK_PART_2="&maximumRecords=100&recordSchema=marcxml" -v SRU_QUERY_PATTERN="<zs:searchRetrieveResponse.*pica.ppn=(.+)"
+path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="gbv" -v SRU_LINK_PART_1="https://sru.k10plus.de/opac-de-627?version=1.2&operation=searchRetrieve&query=pica.ppn=" -v SRU_LINK_PART_2="&maximumRecords=100&recordSchema=marcxml" -v SRU_QUERY_PATTERN="<zs:searchRetrieveResponse.*pica.ppn=(.+)"  -v COMBINED_IDS="50"
 
 echo "GBV: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="gbv" -v SYSTEM_ISIL="DE-627" 
@@ -264,7 +264,7 @@ echo "KOBV: Lobid Harvesting" && date
 path/to/metafacture/flux.sh -f harvestRecordsWithoutSWFFromLobid_prod.flux -v CATALOGUE="kobv" 
 
 echo "KOBV: SRU Harvesting" && date
-path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="kobv" -v SRU_LINK_PART_1="https://sru.kobv.de/k2?version=1.1&operation=searchRetrieve&query=rec.id%3D" -v SRU_LINK_PART_2="&startRecord=1&maximumRecords=100&recordSchema=marcxml&recordSchema=marcxml" -v SRU_QUERY_PATTERN=".*rec.id=(.+)"
+path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="kobv" -v SRU_LINK_PART_1="https://sru.kobv.de/k2?version=1.1&operation=searchRetrieve&query=rec.id%3D" -v SRU_LINK_PART_2="&startRecord=1&maximumRecords=100&recordSchema=marcxml&recordSchema=marcxml" -v SRU_QUERY_PATTERN=".*rec.id=(.+)"  -v COMBINED_IDS="20"
 
 echo "KOBV: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="kobv" -v SYSTEM_ISIL="DE-602" 
@@ -277,7 +277,7 @@ echo "OBV: Lobid Harvesting" && date
 path/to/metafacture/flux.sh -f harvestRecordsWithoutSWFFromLobid_prod.flux -v CATALOGUE="obv" 
 
 echo "OBV: SRU Harvesting" && date
-path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="obv" -v SRU_LINK_PART_1="https://services.obvsg.at/sru/OBV-PARTNER?operation=searchRetrieve&query=alma.other_system_number_035_a_exact=" -v SRU_LINK_PART_2="&maximumRecords=100" -v SRU_QUERY_PATTERN=".*alma.other_system_number_035_a_exact=(.+)"
+path/to/metafacture/flux.sh -f harvestRecordsFromSru_prod.flux -v CATALOGUE="obv" -v SRU_LINK_PART_1="https://services.obvsg.at/sru/OBV-PARTNER?operation=searchRetrieve&query=alma.other_system_number_035_a_exact=" -v SRU_LINK_PART_2="&maximumRecords=100" -v SRU_QUERY_PATTERN=".*alma.other_system_number_035_a_exact=(.+)"  -v COMBINED_IDS="20"
 
 echo "OBV: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="obv" -v SYSTEM_ISIL="AT-OBV" 

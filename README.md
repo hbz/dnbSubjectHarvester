@@ -162,7 +162,7 @@ bash schlagwortfolgen_harvesting_single_prod.sh $Metafacture_Runner "dnb" "50" "
 
 # BVB
 
-bash schlagwortfolgen_harvesting_single_prod.sh $Metafacture_Runner "bvb" "20" "http://bvbr.bib-bvb.de:5661/bvb01sru?version=1.1&recordSchema=marcxml&operation=searchRetrieve&query=marcxml.idn=" "&maximumRecords=100" ".*marcxml.idn=(.+)" "DE-604"
+bash schlagwortfolgen_harvesting_single_prod.sh $Metafacture_Runner "bvb" "18" "http://bvbr.bib-bvb.de:5661/bvb01sru?version=1.1&recordSchema=marcxml&operation=searchRetrieve&query=marcxml.idn=" "&maximumRecords=100" ".*marcxml.idn=(.+)" "DE-604"
 
 # K10Plus
 

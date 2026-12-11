@@ -1,7 +1,23 @@
 # schlagwortfolgen-harvester
-Script that fetches the subjects 6XX from dnb and other union catalogue records for NZ records that are missing subjects.
+Scripts that fetches the subjects 6XX from dnb and other union catalogue records for NZ records that are missing subjects.
 
-By default the script currently searches for all records with dnbId, from the NZ and without zdbId and without complexSubjects in lobid-resources. Then checks DNB for the marcxml and creates reduced marcxml with only `001`. `035` and `689`.
+Provides two mechanism one via SRU and one via Culturegraph Manifestation Aggregation dumps.
+
+Culturegraph Manifestation Aggregation Dumps:
+
+Checks for records with hbz-ID in `035` AND without Schlagwortfolgen `689`that are linked via `$5` to hbz in Culturegraph Manifestation Aggregation Dump.
+
+Checks if these have Schlagwortfolgen from other providers. Currently we filter out all records with multiple hbz IDs. (TODO: How to handle multiple hbz-IDs.)
+
+Selects one of the following Schlwagwortfolgen-packages by source DNB, BVB, K10Plus or OBV as long as `035` and a matching `689 $5` is provided. 
+
+Delete all old links in `$8`.
+
+Creates a simple reduced marcxml with only `001`, `035`, `689`, `883`.
+
+SRU: 
+
+By default the sru scripts currently searches for all records with dnbId or other union catalogue ids, from the hbz ALMA NZ and without zdbId and without complexSubjects in lobid-resources. Then checks DNB for the marcxml and creates reduced marcxml with only `001`, `035` and `689`.
 
 With the help of variables the workflow that can be provided when running the metafacture workflow the workflow can be configured that it harvests records from other union catalogues.
 
@@ -14,12 +30,29 @@ To be determined if other subjects should be kept.
 > [!IMPORTANT]
 > In the code examples we use `'path/to/metafacture/flux.sh'` as placeholder for the path to your metafacture runner installation.
 
-## Run tests
+## Culturegrap Harvesting
+
+### Run tests
+
+```bash
+path/to/metafacture/flux.sh cg_test.flux
+```
+
+### Run full dump
+
+```bash
+path/to/metafacture/flux.sh cg_prod.flux
+```
+
+## SRU Harvesting
+
+### Run tests
 
 > [!IMPORTANT]
 > The harvesting processes are outcommented in the test, if you want to update a certain workflow, you have to undo the outcommenting and run a single workflow.
 >
 > If anything is changed the all test workflows should be executed and the results should be commited with the changes in the script.
+
 
 To run all test workflows at once:
 
@@ -46,7 +79,7 @@ path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux
 
 In order to upate or adjust the test data basis undo the outcomment in the test workflow.
 
-### Other Verbundkatalog
+#### Other Verbundkatalog
 
 ```bash
 echo "...: Lobid Harvesting" && date
@@ -59,11 +92,11 @@ echo "...: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux -v CATALOGUE="..." -v SYSTEM_ISIL="..." 
 ```
 
-#### hebis
+##### hebis
 
 has no SWF
 
-#### bvb
+##### bvb
 
 ```bash
 echo "BVB: Lobid Harvesting" && date
@@ -76,7 +109,7 @@ echo "BVB: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux -v CATALOGUE="bvb" -v SYSTEM_ISIL="DE-604" 
 ```
 
-#### bzs
+##### bzs
 
 via k10Plus
 
@@ -92,7 +125,7 @@ path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux -v CATALOGUE="bsz
 
 ```
 
-#### gbv
+##### gbv
 
 via k10Plus
 
@@ -107,7 +140,7 @@ echo "GBV: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux -v CATALOGUE="gbv" -v SYSTEM_ISIL="DE-627" 
 ```
 
-#### k10Plus
+##### k10Plus
 
 ```bash
 echo "K10Plus: Lobid Harvesting" && date
@@ -120,7 +153,7 @@ echo "K10Plus: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux CATALOGU
 ```
 
-#### kobv
+##### kobv
 
 ```bash
 echo "KOBV: Lobid Harvesting" && date
@@ -133,7 +166,7 @@ echo "KOBV: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux -v CATALOGUE="kobv" -v SYSTEM_ISIL="DE-602" 
 ```
 
-#### obv
+##### obv
 
 ```bash
 echo "OBV: Lobid Harvesting" && date
@@ -148,7 +181,8 @@ path/to/metafacture/flux.sh -f extractRecordsWithSWF_test.flux  CATALOGUE="obv" 
 
 OBV harvesting needs auth credential with the variable `-v AUTH= "[BASE64 of User:Password]"`
 
-## Create prod dumps
+
+### Create prod dumps
 
 Productive script for monthly harvested of DNB, BVB and K10Plus. In contrast to the testing the productive workflows should be started in separate commands:
 
@@ -169,7 +203,8 @@ bash schlagwortfolgen_harvesting_single_prod.sh $Metafacture_Runner "bvb" "18" "
 bash schlagwortfolgen_harvesting_single_prod.sh $Metafacture_Runner "k10Plus" "50" "https://sru.k10plus.de/opac-de-627?version=1.1&operation=searchRetrieve&query=pica.ppn=" "&maximumRecords=100&recordSchema=marcxml" ".*pica.ppn=(.+)" "DE-627"
 ```
 
-### DNB
+
+#### DNB
 
 ```bash
 echo "DNB: Lobid Harvesting" && date
@@ -184,7 +219,7 @@ path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux
 
 (Is the default setting of the workflow.)
 
-### Other Verbundkatalog
+#### Other Verbundkatalog
 
 ```bash
 echo "...: Lobid Harvesting" && date
@@ -197,7 +232,7 @@ echo "...: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="..." -v SYSTEM_ISIL="..." 
 ```
 
-#### bvb
+##### bvb
 
 ```bash
 echo "BVB: Lobid Harvesting" && date
@@ -210,7 +245,7 @@ echo "BVB: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="bvb" -v SYSTEM_ISIL="DE-604" 
 ```
 
-#### k10Plus
+##### k10Plus
 
 ```bash
 echo "K10Plus: Lobid Harvesting" && date
@@ -242,7 +277,7 @@ echo "BSZ: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="bsz" -v SYSTEM_ISIL="DE-576" 
 ```
 
-#### gbv
+##### gbv
 
 via k10Plus
 
@@ -257,7 +292,7 @@ echo "GBV: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="gbv" -v SYSTEM_ISIL="DE-627" 
 ```
 
-#### kobv
+##### kobv
 
 ```bash
 echo "KOBV: Lobid Harvesting" && date
@@ -270,7 +305,7 @@ echo "KOBV: SWF Exctracting" && date
 path/to/metafacture/flux.sh -f extractRecordsWithSWF_prod.flux -v CATALOGUE="kobv" -v SYSTEM_ISIL="DE-602" 
 ```
 
-#### obv
+##### obv
 
 ```bash
 echo "OBV: Lobid Harvesting" && date
